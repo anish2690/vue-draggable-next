@@ -7,7 +7,10 @@ module.exports = {
     '^.+\\.ts$': 'ts-jest',
     '^.+\\.vue$': '@vue/vue3-jest',
   },
-  testMatch: ['**/__tests__/**/manual-verification.test.js'],
+  testMatch: [
+    '**/__tests__/**/manual-verification.test.js',
+    '**/__tests__/option-updates.test.ts',
+  ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
     '^vue-draggable-next$': '<rootDir>/src/index.ts',
