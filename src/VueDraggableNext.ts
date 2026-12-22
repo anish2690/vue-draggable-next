@@ -8,6 +8,7 @@ import {
   onMounted,
   ref,
   resolveComponent,
+  watch,
 } from 'vue'
 
 import Sortable from 'sortablejs'
@@ -417,6 +418,14 @@ export const VueDraggableNext = defineComponent({
       onDragMove,
       onDragEnd,
     }
+    // Forward option changes to Sortable. Read `$attrs` from the proxy: unlike
+    // spreading `attrs`, it is tracked even when no attribute is set yet.
+    watch(
+      () => instance!.proxy!.$attrs,
+      newOptionValue => updateOptions(newOptionValue),
+      { deep: true }
+    )
+
     onMounted(() => {
       // Call setup's mounted method
       mounted()
